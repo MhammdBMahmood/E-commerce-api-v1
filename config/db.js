@@ -9,10 +9,10 @@ const connectDB = () => {
     .then((conn) => {
      console.log(`Database connected successfully: ${conn.connection.host}`);
     })
-    .catch((err) => {
-        console.error(`Database connection error: ${err.message}`);
-        process.exit(1);
-    });
+    // .catch((err) => {
+    //     console.error(`Database connection error: ${err.message}`);
+    //     process.exit(1);
+    // });
     
 }
 module.exports = connectDB;

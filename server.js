@@ -61,7 +61,18 @@ app.use(globalError);
 // });
 
 // Start Server
+
+// Start Server
 const PORT = process.env.PORT || 8000;
-app.listen(PORT, () => {
+const server = app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
+});
+
+// Handle Unhandled Rejection Errors
+process.on("unhandledRejection", (err) => {
+    console.log(`Unhandled Rejection: ${err.name} | ${err.message}`);
+    server.close(() => {
+        console.log("Shutting down...");
+        process.exit(1);
+    });
 });
