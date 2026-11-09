@@ -1,7 +1,7 @@
 const mongoose = require('mongoose')
 
 
-const category = new mongoose.Schema(
+const categorySchema = new mongoose.Schema(
     {
         name: {
             type: String,
@@ -20,7 +20,8 @@ const category = new mongoose.Schema(
         }
     }, { timestamps: true });
 
+categorySchema.index({ createdAt: -1 });
 
-const CategoriesModles = mongoose.model('Category', category);
+const CategoriesModles = mongoose.model('Category', categorySchema);
 
 module.exports = CategoriesModles;
