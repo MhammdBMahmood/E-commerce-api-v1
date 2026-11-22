@@ -2,9 +2,9 @@ const express = require('express');
 const { getCategories,
         creatCategories,
         getCategoryById,
-        updateCategory,
-        deleteCategory
- } = require('../controllers/categoriesController');
+        updateCategoryById,
+        deleteCategoryById
+ } = require('../controllers/categoryController.js');
  const 
  {
     getCategoryValidator,
@@ -12,7 +12,11 @@ const { getCategories,
     deleteCategoryValidator,
     updateCategoryValidator
  } = require ("../utils/validator/categoryValidator.js");
+const subCategoriesRoute = require("./subCategoryRoutes.js")
 const router = express.Router();
+
+
+router.use('/:categoryId/subCategories' , subCategoriesRoute)
 
 router.route('/')
 .get(getCategories)
@@ -20,8 +24,8 @@ router.route('/')
 
 router.route('/:id')
 .get(getCategoryValidator,getCategoryById)
-.put(updateCategoryValidator,updateCategory)
-.delete(deleteCategoryValidator,deleteCategory);
+.put(updateCategoryValidator,updateCategoryById)
+.delete(deleteCategoryValidator,deleteCategoryById);
 
 
 

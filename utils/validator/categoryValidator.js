@@ -2,7 +2,6 @@ const {
     check
 } = require('express-validator');
 
-const valdatorMiddleware = require('../../middlewares/validatorMiddlware');
 const valiadtorMiddleware = require('../../middlewares/validatorMiddlware');
 
 
@@ -19,7 +18,7 @@ const nameValidator = check("name")
 
 const getCategoryValidator = [
     idValidator,
-    valdatorMiddleware
+    valiadtorMiddleware
 ];
 
 const creatCategoryValidator = [

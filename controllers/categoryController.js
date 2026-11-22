@@ -1,4 +1,4 @@
-const CategoriesModles = require('../modules/categoryModules');
+const CategoriesModle = require('../models/categoryModel');
 const asyncHandler = require("express-async-handler")
 const slugify = require('slugify');
 const ApiError = require('../utils/apiError');
@@ -12,12 +12,12 @@ const getCategories = asyncHandler(async (req, res) => {
     const limit = parseInt(req.query.limit) * 1 || 5;
     const skip = (page - 1) * limit;
      
-    const total = await CategoriesModles.countDocuments();
-    const categories = await CategoriesModles.find().skip(skip).limit(limit).lean();
-    // const [total, categories] = await Promise.all([
-    //     CategoriesModles.countDocuments(),
-    //     CategoriesModles.find().skip(skip).limit(limit).lean()
-    // ]);
+    // const total = await CategoriesModle.countDocuments();
+    // const categories = await CategoriesModle.find().skip(skip).limit(limit).lean();
+    const [total, categories] = await Promise.all([
+        CategoriesModle.countDocuments(),
+        CategoriesModle.find().skip(skip).limit(limit).lean()
+    ]);
 
     res.status(200).json({
         success: true,
@@ -36,7 +36,7 @@ const getCategories = asyncHandler(async (req, res) => {
 // @access Public
 const getCategoryById = asyncHandler(async (req, res, next) => {
     const { id } = req.params;
-    const findCategory = await CategoriesModles.findById(id);
+    const findCategory = await CategoriesModle.findById(id);
 
     if (!findCategory) {
         return next(
@@ -61,7 +61,7 @@ const getCategoryById = asyncHandler(async (req, res, next) => {
 // @access Private/Admin
 const creatCategories = asyncHandler(async (req, res) => {
     const name = req.body.name;
-    const newCategories = await CategoriesModles.create({
+    const newCategories = await CategoriesModle.create({
         name: name,
         slug: slugify(name, { lower: true })
     });
@@ -82,10 +82,10 @@ const creatCategories = asyncHandler(async (req, res) => {
 // @desc   Update category
 // @route  PUT /api/v1/categories/:id
 // @access Private/Admin
-const updateCategory = asyncHandler(async (req, res) => {
+const updateCategoryById = asyncHandler(async (req, res) => {
     const { id } = req.params;
     const { name } = req.body;
-    const updatedCategory = await CategoriesModles.findByIdAndUpdate(
+    const updatedCategory = await CategoriesModle.findByIdAndUpdate(
         { _id: id },
         {
             name: name,
@@ -108,9 +108,9 @@ const updateCategory = asyncHandler(async (req, res) => {
 })
 
 
-const deleteCategory = asyncHandler(async (req, res) => {
+const deleteCategoryById = asyncHandler(async (req, res) => {
     const { id } = req.params;
-    const deletedCategory = await CategoriesModles.findByIdAndDelete(id);
+    const deletedCategory = await CategoriesModle.findByIdAndDelete(id);
     
     if (!deletedCategory) {
         return next(
@@ -131,6 +131,6 @@ module.exports = {
     getCategories,
     creatCategories,
     getCategoryById,
-    updateCategory,
-    deleteCategory
+    updateCategoryById,
+    deleteCategoryById
 };
