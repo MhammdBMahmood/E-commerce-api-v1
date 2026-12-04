@@ -6,6 +6,7 @@ const ApiError = require('./utils/apiError');
 const globalError = require('./middlewares/errorMiddlware');
 const categoriesRoutes = require('./routes/categoriesRoutes');
 const subCategoryRoutes = require('./routes/subCategoryRoutes');
+const brandsRoutes = require('./routes/brandsRoutes');
 // Load enviroment variables
 dotenv.config();
 
@@ -28,6 +29,7 @@ if (process.env.NODE_ENV === 'development') {
 // ROUTES
 app.use("/api/v1/categories", categoriesRoutes);
 app.use("/api/v1/subCategories", subCategoryRoutes);
+app.use("/api/v1/brands", brandsRoutes);
 
 // Handle undefined Routes
 app.all( /(.*)/,(req, res, next) => {
